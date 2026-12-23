@@ -1,0 +1,49 @@
+raw_data <- data.frame(
+  Field_ID = c(1, 2, 3, 4, 5),
+  Soil_Moisture = c(32, NA, 145, 28, -5),
+  Temperature = c(29, 31, 42, NA, 27),
+  Rainfall = c(12, 18, -3, 25, 8)
+)
+ 
+cat("RAW MEASUREMENT DATA\n")
+print(raw_data)
+ 
+# Make a copy for safe preparation
+safe_data <- raw_data
+ 
+# Check accepted measurement ranges
+safe_data$Soil_Moisture[
+  which(!is.na(safe_data$Soil_Moisture) &
+        (safe_data$Soil_Moisture < 0 |
+         safe_data$Soil_Moisture > 100))
+] <- NA
+ 
+safe_data$Temperature[
+  which(!is.na(safe_data$Temperature) &
+        (safe_data$Temperature < -10 |
+         safe_data$Temperature > 60))
+] <- NA
+ 
+safe_data$Rainfall[
+  which(!is.na(safe_data$Rainfall) &
+        (safe_data$Rainfall < 0 |
+         safe_data$Rainfall > 500))
+] <- NA
+ 
+# Replace missing values with the median
+safe_data$Soil_Moisture[is.na(safe_data$Soil_Moisture)] <-
+  median(safe_data$Soil_Moisture, na.rm = TRUE)
+ 
+safe_data$Temperature[is.na(safe_data$Temperature)] <-
+  median(safe_data$Temperature, na.rm = TRUE)
+ 
+safe_data$Rainfall[is.na(safe_data$Rainfall)] <-
+  median(safe_data$Rainfall, na.rm = TRUE)
+ 
+cat("\nMEASUREMENT-SAFE DATA\n")
+print(safe_data)
+ 
+cat("\nAVERAGE MEASUREMENTS\n")
+cat("Soil moisture:", mean(safe_data$Soil_Moisture), "\n")
+cat("Temperature:", mean(safe_data$Temperature), "\n")
+cat("Rainfall:", mean(safe_data$Rainfall), "\n")
