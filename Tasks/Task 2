@@ -1,0 +1,66 @@
+# Task 2: Farm and Field Core-Data Representation
+
+# Farm details
+farm <- data.frame(
+  Farm_ID = c(101, 102),
+  Farm_Name = c("Green Farm", "Sun Farm"),
+  Location = c("Chennai", "Kanchipuram")
+)
+
+# Field details
+field <- data.frame(
+  Field_ID = c(1, 2, 3),
+  Farm_ID = c(101, 101, 102),
+  Area_Acres = c(2.5, 1.5, 3.0)
+)
+
+# Soil details for each field
+soil <- data.frame(
+  Field_ID = c(1, 2, 3),
+  Soil_Type = c("Clay", "Sandy", "Loamy"),
+  Soil_Moisture = c(35, 22, 40)
+)
+
+# Crop details for each field
+crop <- data.frame(
+  Field_ID = c(1, 2, 3),
+  Crop_Name = c("Rice", "Groundnut", "Vegetable"),
+  Season = c("Monsoon", "Summer", "Winter")
+)
+
+# Weather details by location and date
+weather <- data.frame(
+  Location = c("Chennai", "Kanchipuram"),
+  Date = c("2026-12-20", "2026-12-20"),
+  Temperature_C = c(29, 28),
+  Rainfall_mm = c(12, 8)
+)
+
+cat("FARM DATA\\n")
+print(farm)
+
+cat("\\nFIELD DATA\\n")
+print(field)
+
+cat("\\nSOIL DATA\\n")
+print(soil)
+
+cat("\\nCROP DATA\\n")
+print(crop)
+
+cat("\\nWEATHER DATA\\n")
+print(weather)
+
+# Combine farm and field data using Farm_ID
+farm_field <- merge(farm, field, by = "Farm_ID")
+
+# Add soil and crop information using Field_ID
+farm_field_soil <- merge(farm_field, soil, by = "Field_ID")
+complete_field_data <- merge(farm_field_soil, crop, by = "Field_ID")
+
+cat("\\nCOMBINED FARM, FIELD, SOIL AND CROP DATA\\n")
+print(complete_field_data)
+
+# Calculate average soil moisture
+average_moisture <- mean(soil$Soil_Moisture)
+cat("\\nAverage soil moisture:", average_moisture, "%\\n")
