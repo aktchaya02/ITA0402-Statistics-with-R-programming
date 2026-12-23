@@ -1,0 +1,33 @@
+production <- data.frame(
+  Farm = c("Farm A", "Farm A", "Farm A",
+           "Farm B", "Farm B", "Farm B",
+           "Farm C", "Farm C", "Farm C"),
+  Crop = c("Rice", "Wheat", "Maize",
+           "Rice", "Wheat", "Maize",
+           "Rice", "Wheat", "Maize"),
+  Production_Tonnes = c(12, 4, 6, 9, 5, 8, 7, 3, 10)
+)
+ 
+cat("CROP PRODUCTION DATA\n")
+print(production)
+ 
+# Create a farm-by-crop matrix
+crop_matrix <- xtabs(Production_Tonnes ~ Farm + Crop,
+                     data = production)
+ 
+cat("\nFARM-BY-CROP PRODUCTION MATRIX\n")
+print(crop_matrix)
+ 
+# Calculate total production for each farm and crop
+farm_total <- rowSums(crop_matrix)
+crop_total <- colSums(crop_matrix)
+ 
+cat("\nTOTAL PRODUCTION BY FARM\n")
+print(farm_total)
+ 
+cat("\nTOTAL PRODUCTION BY CROP\n")
+print(crop_total)
+ 
+# Display the matrix with row and column totals
+cat("\nMATRIX WITH GRAND TOTALS\n")
+print(addmargins(crop_matrix))
