@@ -1,0 +1,34 @@
+# Main enquiry of the platform
+enquiry <- data.frame(
+  Enquiry = c("What is the soil moisture level?",
+              "Which crop is grown in each field?",
+              "What is the expected weather?",
+              "Which field needs irrigation?"),
+  Objective = c("Monitor soil condition",
+                "Maintain crop information",
+                "Support weather-based planning",
+                "Use water efficiently")
+)
+
+# Five layers of the data architecture
+architecture <- data.frame(
+  Layer = c("Data Collection", "Data Storage", "Data Processing",
+            "Data Analysis", "Data Visualization"),
+  Purpose = c("Collect sensor, farm and weather data",
+              "Store farm and field records",
+              "Clean and organize collected data",
+              "Find patterns and useful information",
+              "Display results using tables and charts")
+)
+
+cat("SMART AGRICULTURE PLATFORM ENQUIRY\\n")
+print(enquiry)
+
+cat("\\nDATA ARCHITECTURE BLUEPRINT\\n")
+print(architecture)
+
+# Simple chart showing the five architecture layers
+barplot(rep(1, 5), names.arg = architecture$Layer,
+        col = "lightgreen", las = 2,
+        main = "Smart Agriculture Data Architecture",
+        ylab = "Layer representation", ylim = c(0, 1.5))
